@@ -1579,12 +1579,11 @@ class FakeCGIBody(io.RawIOBase):
         self.file = None
 
     def __repr__(self):
-        inner = repr(self.vars)
-        if len(inner) > 20:
-            inner = inner[:15] + '...' + inner[-5:]
-        return '<%s at 0x%x viewing %s>' % (
+        return '<%s(%r, %r)>' % (
             self.__class__.__name__,
-            abs(id(self)), inner)
+            self.content_type,
+            self.vars
+        )
 
     def fileno(self):
         return None
