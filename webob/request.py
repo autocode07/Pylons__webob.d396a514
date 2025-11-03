@@ -299,6 +299,7 @@ class BaseRequest(object):
                          doc=_body_file__get.__doc__)
     body_file_raw = environ_getter('wsgi.input')
     @property
+    @property
     def body_file_seekable(self):
         """
             Get the body of the request (wsgi.input) as a seekable file-like
@@ -307,8 +308,7 @@ class BaseRequest(object):
 
             If you access this value, CONTENT_LENGTH will also be updated.
         """
-        if not self.is_body_seekable:
-            self.make_body_seekable()
+        self.make_body_seekable()
         return self.body_file_raw
 
     url_encoding = environ_getter('webob.url_encoding', 'UTF-8')
