@@ -270,10 +270,6 @@ def parse_int(value):
 def parse_int_safe(value):
     if value is None or value == '':
         return None
-    try:
-        return int(value)
-    except ValueError:
-        return None
 
 serialize_int = str
 
