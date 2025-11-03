@@ -154,19 +154,31 @@ def header_getter(header, rfc_section):
 
 
 def converter(prop, parse, serialize, convert_name=None):
-    assert isinstance(prop, property)
-    convert_name = convert_name or "``%s`` and ``%s``" % (parse.__name__,
-                                                  serialize.__name__)
-    doc = prop.__doc__ or ''
-    doc += "  Converts it using %s." % convert_name
-    hget, hset = prop.fget, prop.fset
-    def fget(r):
-        return parse(hget(r))
-    def fset(r, val):
-        if val is not None:
-            val = serialize(val)
-        hset(r, val)
-    return property(fget, fset, prop.fdel, doc)
+    """TODO: Implement this function"""
+    def fget(self):
+        value = prop.fget(self)
+        if value is None:
+            return None
+        return parse(value)
+    
+    def fset(self, value):
+        if value is None:
+            prop.fset(self, None)
+        else:
+            serialized = serialize(value)
+            prop.fset(self, serialized)
+    
+    def fdel(self):
+        if prop.fdel is not None:
+            prop.fdel(self)
+        else:
+            prop.fset(self, None)
+    
+    doc = prop.__doc__
+    if convert_name:
+        doc = "Gets and sets the %s." % convert_name if not doc else doc
+    
+    return property(fget, fset, fdel, doc)
 
 
 
