@@ -326,7 +326,7 @@ class GetDict(MultiDict):
         # Copies shouldn't be tracked
         return MultiDict(self)
 
-class NestedMultiDict(MultiDict):
+class NestedMultiDict():
     """
     Wraps several MultiDict objects, treating it as one large MultiDict
     """
