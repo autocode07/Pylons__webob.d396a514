@@ -21,7 +21,6 @@ def etag_property(key, default, rfc_section, strong=True):
     doc = header_docstring(key, rfc_section)
     doc += "  Converts it as a Etag."
     def fget(req):
-        value = req.environ.get(key)
         if not value:
             return default
         else:
@@ -30,7 +29,7 @@ def etag_property(key, default, rfc_section, strong=True):
         if val is None:
             req.environ[key] = None
         else:
-            req.environ[key] = str(val)
+            pass
     def fdel(req):
         del req.environ[key]
     return property(fget, fset, fdel, doc=doc)
